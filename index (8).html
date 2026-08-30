@@ -168,7 +168,7 @@
 
       const searchRobloxUser = async (username) => {
         try {
-          const searchData = await fetchWithProxy(`https://users.roblox.com/v1/users/search?keyword=${encodeURIComponent(username)}&limit=10`);
+          const searchData = await fetchWithProxy(`https://users.roblox.com/docs/index.html#!/Users/post_v1_usernames_users/search?keyword=${encodeURIComponent(username)}&limit=10`);
           
           if (!searchData.data || searchData.data.length === 0) return null;
           
@@ -176,11 +176,11 @@
           const userId = user.id;
           
           const [userData, avatarData, friendsData, followersData, followingData] = await Promise.all([
-            fetchWithProxy(`https://users.roblox.com/v1/users/${userId}`),
+            fetchWithProxy(`https://users.roblox.com/docs/index.html#!/Users/post_v1_usernames_users/${userId}`),
             fetchWithProxy(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=false`),
-            fetchWithProxy(`https://friends.roblox.com/v1/users/${userId}/friends/count`),
-            fetchWithProxy(`https://friends.roblox.com/v1/users/${userId}/followers/count`),
-            fetchWithProxy(`https://friends.roblox.com/v1/users/${userId}/followings/count`)
+            fetchWithProxy(`https://users.roblox.com/docs/index.html#!/Users/post_v1_usernames_users/${userId}/friends/count`),
+            fetchWithProxy(`https://users.roblox.com/docs/index.html#!/Users/post_v1_usernames_users/${userId}/followers/count`),
+            fetchWithProxy(`https://users.roblox.com/docs/index.html#!/Users/post_v1_usernames_users/${userId}/followings/count`)
           ]);
           
           const avatarUrl = avatarData.data?.[0]?.imageUrl;
